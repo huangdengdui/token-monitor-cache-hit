@@ -1,0 +1,56 @@
+{
+  "tmApi": 1,
+  "id": "cache-overview",
+  "version": "1.0.0",
+  "name": {
+    "en": "Cache Overview",
+    "zh-CN": "缓存概览",
+    "zh-TW": "快取概覽",
+    "ja": "キャッシュ概要",
+    "ko": "캐시 개요",
+    "pt-BR": "Visão geral do cache",
+    "es": "Resumen de caché"
+  },
+  "description": {
+    "en": "Shows cache hit rates beside Home cost, models, and sessions.",
+    "zh-CN": "在主页的费用、模型和会话旁显示缓存命中率。",
+    "zh-TW": "在首頁的費用、模型和工作階段旁顯示快取命中率。",
+    "ja": "ホームの費用、モデル、セッションの横にキャッシュヒット率を表示します。",
+    "ko": "홈의 비용, 모델, 세션 옆에 캐시 적중률을 표시합니다.",
+    "pt-BR": "Mostra a taxa de acerto do cache ao lado do custo, dos modelos e das sessões na tela inicial.",
+    "es": "Muestra la tasa de aciertos de caché junto al coste, los modelos y las sesiones de Inicio."
+  },
+  "engines": {
+    "tokenMonitor": ">=0.109.0"
+  },
+  "ui": "ui.mjs",
+  "css": [
+    "style.css"
+  ],
+  "files": [
+    "ui.mjs",
+    "metrics.mjs",
+    "i18n.mjs",
+    "style.css",
+    "LICENSE"
+  ],
+  "views": [
+    {
+      "id": "overview",
+      "title": {
+        "en": "Cache Hit Rate",
+        "zh-CN": "缓存命中率",
+        "zh-TW": "快取命中率",
+        "ja": "キャッシュヒット率",
+        "ko": "캐시 적중률",
+        "pt-BR": "Taxa de acerto do cache",
+        "es": "Tasa de aciertos de caché"
+      },
+      "targets": [
+        "main.home.content"
+      ],
+      "mode": "decorate"
+    }
+  ],
+  "author": "huangdengdui"
+}

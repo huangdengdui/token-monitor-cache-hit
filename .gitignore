@@ -1,0 +1,16 @@
+/dist/
+/evidence/
+*.tmplugin
+/node_modules/
+.DS_Store
+*.log
+*.log.*
+/logs/
+/.cache/
+.env
+.env.*
+._*
+Thumbs.db
+desktop.ini
+/.idea/
+/.vscode/

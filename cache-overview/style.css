@@ -1,0 +1,127 @@
+[data-tm-cache-inline] {
+  color: var(--readable-muted, var(--plugin-muted));
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+[data-tm-cache-inline="total"] {
+  display: block;
+  margin-block-start: 4px;
+  font-size: 0.6875rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.home-module-model:has(> .home-module-head > [data-tm-cache-columns]) {
+  grid-template-columns: 10px minmax(0, 1fr) minmax(42px, max-content) minmax(31px, max-content)
+    minmax(34px, max-content) 13px;
+  column-gap: 8px;
+}
+
+.home-module-model:has([data-tm-cache-columns]) > :is(.home-module-head, .home-module-body),
+.home-module-model:has([data-tm-cache-columns]) .home-model-row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  column-gap: 8px;
+}
+
+.home-module-model:has([data-tm-cache-columns]) .home-module-title-wrap {
+  grid-column: 1 / 3;
+}
+
+.home-module-model:has([data-tm-cache-columns]) .home-module-head-end {
+  grid-column: 6;
+}
+
+[data-tm-cache-columns] {
+  display: contents;
+}
+
+[data-tm-cache-columns] > span,
+[data-tm-cache-inline="model"] {
+  text-align: right;
+  font-size: 0.625rem;
+  white-space: nowrap;
+  color: var(--readable-muted, var(--plugin-muted));
+}
+
+[data-tm-cache-inline="session-context"],
+[data-tm-cache-inline="session-end"] {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+}
+
+.home-session-meta:has(> [data-tm-cache-inline="session-context"]) > .home-session-context {
+  margin-inline-start: 0;
+}
+
+[data-tm-cache-inline="session-compact"] {
+  margin-inline-start: 5px;
+  font-size: 0.625rem;
+}
+
+[data-tm-cache-inline][data-partial]::after {
+  content: '*';
+}
+
+
+[data-tm-cache-columns] > span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+@media (max-width: 300px) {
+  .home-module-model:has(> .home-module-head > [data-tm-cache-columns]) {
+    grid-template-columns: 10px minmax(0, 1fr) max-content max-content max-content 13px;
+  }
+
+  .home-module-model:has([data-tm-cache-columns]),
+  .home-module-model:has([data-tm-cache-columns]) > :is(.home-module-head, .home-module-body),
+  .home-module-model:has([data-tm-cache-columns]) .home-model-row {
+    column-gap: 4px;
+  }
+
+  [data-tm-cache-inline="session-context"],
+  [data-tm-cache-inline="session-end"] {
+    font-size: 0.625rem;
+  }
+
+  /* Keep native remote-session metadata together and move the extra reading below it. */
+  .home-session-meta:has(> .session-source-device):has(> :is(.home-session-cache, .home-session-context)):has(> [data-tm-cache-inline]) {
+    display: grid;
+    grid-template-columns: fit-content(42%) minmax(0, 1fr) max-content;
+    row-gap: 2px;
+
+    > .session-source-device {
+      grid-area: 1 / 1;
+      max-width: 100%;
+    }
+
+    > .session-compact-description { grid-area: 1 / 2; }
+    > :is(.home-session-cache, .home-session-context) { grid-area: 1 / 3; }
+
+    > [data-tm-cache-inline] {
+      grid-area: 2 / 1 / auto / -1;
+      justify-self: end;
+    }
+  }
+  /* Compact readings share the native amount track with detailed and active rows. */
+  .home-module-session:has(.home-session-row .session-source-device)
+    .home-session-row.is-compact:has(> .home-list-value > [data-tm-cache-inline="session-compact"]) {
+    align-items: start;
+
+    > .home-list-value {
+      position: relative;
+      padding-block-end: 0.875rem;
+    }
+
+    [data-tm-cache-inline="session-compact"] {
+      position: absolute;
+      inset-inline-end: 0;
+      inset-block-end: 0;
+      margin-inline-start: 0;
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "token-monitor-cache-hit",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22.22.0" },
+  "scripts": {
+    "test": "node --test tests/unit/*.test.mjs",
+    "verify": "node scripts/verify.mjs",
+    "build": "node scripts/build.mjs",
+    "test:host": "node tests/integration/data.test.mjs",
+    "test:browser": "node tests/integration/browser.cjs",
+    "test:electron": "node tests/integration/electron.cjs"
+  }
+}
